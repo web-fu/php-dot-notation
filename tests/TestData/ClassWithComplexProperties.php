@@ -18,7 +18,7 @@ class ClassWithComplexProperties
     public SimpleClass $simple;
     public SimpleClass|OtherSimpleClass $union;
     public array $array;
-    public ?int $nullableInt;
+    public int|null $nullableInt;
 
     public function setUnion(SimpleClass|OtherSimpleClass $union): self
     {
