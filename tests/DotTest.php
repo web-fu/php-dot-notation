@@ -825,7 +825,8 @@ class DotTest extends TestCase
                     'nan' => 3,
                 ],
             ],
-            'qux' => 4,
+            'qux'      => 4,
+            'nullable' => null,
         ];
         $dot = new Dot($element);
 
@@ -834,6 +835,7 @@ class DotTest extends TestCase
         $this->assertContains('foo.bar', $paths);
         $this->assertContains('foo.baz', $paths);
         $this->assertContains('qux', $paths);
+        $this->assertContains('nullable', $paths);
 
         $pipe = new Dot($element, '|');
 
@@ -864,13 +866,15 @@ class DotTest extends TestCase
         $complex->union          = new OtherSimpleClass();
         $complex->union->number  = 1;
         $complex->array          = ['value1', 'value2'];
+        $complex->nullableInt    = null;
 
         $element = [
             'foo' => [
                 'bar' => 1,
                 'baz' => 2,
                 'lol' => [
-                    'nan' => 3,
+                    'nan'      => 3,
+                    'nullable' => null,
                 ],
             ],
             'qux'     => 4,
@@ -884,11 +888,13 @@ class DotTest extends TestCase
             'foo.bar'               => 1,
             'foo.baz'               => 2,
             'foo.lol.nan'           => 3,
+            'foo.lol.nullable'      => null,
             'qux'                   => 4,
             'complex.simple.public' => 'public value',
             'complex.union.number'  => 1,
             'complex.array.0'       => 'value1',
             'complex.array.1'       => 'value2',
+            'complex.nullableInt'   => null,
         ];
 
         $this->assertEquals($expected, $all);
